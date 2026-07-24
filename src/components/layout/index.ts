@@ -1,3 +1,4 @@
-export { Navbar } from './Navbar';
-export { Footer } from './Footer';
-export { Sidebar } from './Sidebar';
+export * from './Navbar';
+export * from './Footer';
+export * from './Sidebar';
+export * from './MainLayout';

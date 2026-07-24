@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Menu, X, Moon, Sun, BookOpen, GraduationCap, User } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useSidebar } from '@/contexts/SidebarContext';
 import { Avatar, Logo } from '@/components/ui';
 import { Button } from '@/components/ui/Button';
 
@@ -15,6 +16,7 @@ export const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { toggleSidebar } = useSidebar();
 
   if (pathname?.startsWith('/admin') || pathname?.startsWith('/admin-login')) {
     return null;
@@ -40,8 +42,17 @@ export const Navbar: React.FC = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-2xl dark:bg-black/50 border-b border-gray-200/50 dark:border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Logo />
+          {/* Logo and Menu Toggle */}
+          <div className="flex items-center space-x-2 md:space-x-4">
+            <button
+              onClick={toggleSidebar}
+              className="p-2 -ml-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              aria-label="Toggle Sidebar"
+            >
+              <Menu className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+            </button>
+            <Logo />
+          </div>
 
           {/* Removed Desktop Navigation to Sidebar */}
 
@@ -117,7 +128,7 @@ export const Navbar: React.FC = () => {
             {isMenuOpen ? (
               <X className="w-6 h-6 text-gray-700 dark:text-gray-300" />
             ) : (
-              <Menu className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+              <User className="w-6 h-6 text-gray-700 dark:text-gray-300" />
             )}
           </button>
         </div>

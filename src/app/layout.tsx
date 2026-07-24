@@ -4,7 +4,8 @@ import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { Toaster, SplashScreen } from "@/components/ui";
-import { Navbar, Footer, Sidebar } from "@/components/layout";
+import { Navbar, Footer, Sidebar, MainLayout } from "@/components/layout";
+import { SidebarProvider } from "@/contexts/SidebarContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -56,14 +57,16 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
         <ThemeProvider>
           <AuthProvider>
-            <SplashScreen />
-            <Navbar />
-            <Sidebar />
-            <div className="flex-1 flex flex-col md:ml-64">
-              <main className="flex-1">{children}</main>
-              <Footer />
-            </div>
-            <Toaster />
+            <SidebarProvider>
+              <SplashScreen />
+              <Navbar />
+              <Sidebar />
+              <MainLayout>
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </MainLayout>
+              <Toaster />
+            </SidebarProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>
